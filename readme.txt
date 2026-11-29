@@ -101,6 +101,10 @@ Yes. Picha Changelog is completely free, and all features are included. There is
 
 == Changelog ==
 
+= 2.3.0.1 =
+* Hex function fixed
+* CSS Improved
+
 = 2.3 =
 * Redesigned the template system with 5 distinct templates: Classic, Modern Card, Timeline, Minimal, and Accordion.
 * Added per-changelog appearance settings: custom primary color, text color, surface color, and color mode (Auto, Light, Dark).

@@ -89,25 +89,35 @@ function dwpicha313_darken_hex($hex, $percent = 10)
  * @param int    $percent 0-100.
  * @return string
  */
+
 function dwpicha313_lighten_hex($hex, $percent = 10)
 {
     $hex = ltrim((string) $hex, '#');
+
     if (strlen($hex) === 3) {
-        $hex = $hex[0] . $hex[0] . $hex[1] . $hex[1] . $hex[2] . $hex[2];
+        $hex = $hex[0] . $hex[0]
+             . $hex[1] . $hex[1]
+             . $hex[2] . $hex[2];
     }
+
     if (strlen($hex) !== 6 || !ctype_xdigit($hex)) {
         return '#ffffff';
     }
 
-    $percent = max(0, min(100, (int) $percent));
-    $shift   = (int) round(255 * $percent / 100);
+    $percent = max(0, min(100, (float) $percent));
+    $factor  = $percent / 100;
 
-    $r = min(255, hexdec(substr($hex, 0, 2)) + $shift);
-    $g = min(255, hexdec(substr($hex, 2, 2)) + $shift);
-    $b = min(255, hexdec(substr($hex, 4, 2)) + $shift);
+    $r = hexdec(substr($hex, 0, 2));
+    $g = hexdec(substr($hex, 2, 2));
+    $b = hexdec(substr($hex, 4, 2));
+
+    $r = (int) round($r + (255 - $r) * $factor);
+    $g = (int) round($g + (255 - $g) * $factor);
+    $b = (int) round($b + (255 - $b) * $factor);
 
     return sprintf('#%02x%02x%02x', $r, $g, $b);
 }
+
 
 /**
  * Determine if a hex color is "dark" (for contrast decisions).
